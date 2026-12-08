@@ -93,6 +93,14 @@
 
   // ---- Boot ---------------------------------------------------
   function boot() {
+    // Fail loudly (and visibly) if any module failed to load.
+    const required = ['world', 'fx', 'audio', 'simTick', 'render', 'ui', 'newGame'];
+    const missing = required.filter((k) => !TC[k]);
+    if (missing.length > 0) {
+      console.error('Tectonic Colony: failed to load module(s): ' + missing.join(', '));
+      return;
+    }
+
     const canvas = document.getElementById('map');
     TC.render.init(canvas);
     TC.ui.init();

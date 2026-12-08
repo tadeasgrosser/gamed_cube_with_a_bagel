@@ -500,4 +500,5 @@
   ui.updateHUD = updateHUD;
   ui.showEndScreens = showEndScreens;
   ui.setOverlayBtn = setOverlayBtn;
+  TC.ui = ui;
 })();
